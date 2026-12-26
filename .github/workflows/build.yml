@@ -9,7 +9,8 @@ jobs:
         target: [Android64, Android32]
     steps:
       - uses: actions/checkout@v4
-      - run: 7z x -aoa DecoPack.zip
+      - run: 7z x -aoa *.zip
+      - run: sed -i 's/Deco Pack/AbobaPack/g' mod.json src/main.cpp
       - uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
@@ -22,5 +23,5 @@ jobs:
         id: build
       - uses: actions/upload-artifact@v4
         with:
-          name: DecoPack
+          name: AbobaPack
           path: ${{ steps.build.outputs.build-output }}
