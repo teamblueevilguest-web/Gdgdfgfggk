@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: 7z x -aoa *.zip
-      - run: sed -i 's/Deco Pack/AbobaPack/g' mod.json src/main.cpp
+      - run: sed -i 's/Deco Pack/AbobaPack/g; s/v2.0.0/v2.0.1/; s/menu->setScale(0.6f);/menu->setContentSize({0.f,0.f}); menu->setScale(0.6f);/' mod.json src/main.cpp
       - uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
